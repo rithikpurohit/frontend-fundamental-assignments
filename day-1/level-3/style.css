@@ -1,0 +1,143 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.split {
+  display: flex;
+  height: 100vh;
+}
+.left {
+  flex: 1;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.right {
+  flex: 1;
+  background: #1f10f5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  gap: 15px;
+}
+
+.tagline-big {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+  }
+  
+  .tagline-small {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #ffffff;
+    text-align: center;
+  }
+
+.logo {
+  max-width: 60%;
+  height: auto;
+}
+
+.form-card {
+  width: min(400px, 100%);
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-card h2 {
+  text-align: center;
+  margin: 0; 
+  }
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  background: #000000;
+  font-weight: 600;
+  cursor: pointer;
+  width: fit-content;
+  align-self: center;   
+  padding: 12px 16px;
+}
+.google-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d1d5db;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.submit-btn:hover {
+  transform: scale(1.05);
+}
+
+.signup-form label {
+  font-size: 0.9rem;
+  color: #111827;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.signup-form input {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.signup-form input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #60a5fa;
+}
+.submit-btn {
+  margin-top: 6px;
+  padding: 12px 14px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #1d4ed8;
+}
