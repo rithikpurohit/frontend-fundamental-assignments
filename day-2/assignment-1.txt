@@ -1,0 +1,188 @@
+Find and fix the bug from below code
+—-----------------------------------------------------------------
+function printName() {
+  if (true) {
+    var name = "Akshay";
+  }
+  console.log(name);
+}
+printName();
+
+Nothing wrong here. Code works as expected and will output "Akshay". But we would have got an error if we use 'let' instead of 'var' because 'let' only has its own block scope.
+
+—----------------------------------------------------------------------
+let age = "18";
+if (age === 18) { 
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}
+
+We will get an error because "===" checks equality strictly (i.e. along with type) and in code we store age as string in 'age' and compare it with int.
+We can either store age as int or compare using "==".
+
+corrected code - 
+let age = 18;
+if (age === 18) { 
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}
+
+—-------------------------------------------------------------------------
+const arr = [10, 20, 30];
+for (let i = 0; i <= arr.length; i++) {
+  console.log(arr[i]);
+}
+
+Here array is of len 3, but while indexing we index for 4 iteration (0,1,2,3). So during 4th iteration we will get 'undefined' output.
+We only have to index for 1 less than len, so instead of checking "<=" we only check "<".
+
+corrected code - 
+const arr = [10, 20, 30];
+for (let i = 0; i < arr.length; i++) {
+  console.log(arr[i]);
+}
+
+—-------------------------------------------------------------------
+let data;
+setTimeout(() => {
+  data = "Loaded";
+}, 1000);
+console.log(data);
+
+Fundamentally JS is single threaded. so execution is done sequentially. So first it creates 'data' variable and initially it is undefined. Then it calls 'data = "loaded"' with timeout of 1000ms. But execution doesnt stop for 1000ms. So next line is executed and data is printed before its loaded and we get 'undefined' as output.
+To correct this we can either log data once its loaded or use callbacks/promises/async functions.
+
+corrected code - 
+function loadData(callback) {
+  setTimeout(() => {
+    callback("Loaded");
+  }, 1000);
+}
+
+loadData((data) => {
+  console.log(data);
+});
+
+—-----------------------------------------------------------------------
+function add(a, b) {
+  a + b;
+}
+const result = add(2, 3);
+console.log(result);
+
+Here, after function execution, no value is returned, meaning the result is lost inside the function so we cannot access it further in code.
+This can be fixed simply by returning the result.
+
+corrected code - 
+function add(a, b) {
+  return a + b;
+}
+const result = add(2, 3);
+console.log(result);
+
+—-----------------------------------------------------------------------------
+const user = {
+  name: "John",
+  age: 25,
+};
+function updateAge(u) {
+  u.age = 30;
+}
+updateAge(user);
+console.log(user.age);
+
+Nothing wrong here. Here we have a user object and we pass that to a function which modifies one of the variable inside that object. This works because JS passes object as a reference to the function meaning both 'user' and 'u' point to same object. So we will get 30 as the output.
+
+—------------------------------------------------------------------
+html file
+<button id="btn">Click</button>
+<script>
+  const btn = document.getElementById("btn");
+  btn.addEventListener("click", handleClick());
+  function handleClick() {
+    alert("Clicked");
+  }
+</script>
+
+Here there is a minor error, i.e. we call the 'handleClick' right away inside 'addEventListener'. In 'addEventListener' we have to pass the reference of the function so that it can be called after a click.
+This can be fixed by removing the "()" from "handleClick()" and passing the function reference.
+
+corrected code - 
+<button id="btn">Click</button>
+<script>
+  const btn = document.getElementById("btn");
+  btn.addEventListener("click", handleClick);
+  function handleClick() {
+    alert("Clicked");
+  }
+</script>
+
+—---------------------------------------------------------------------------
+
+fetch("https://api.example.com/data")
+  .then((res) => {
+    res.json();
+  })
+  .then((data) => {
+    console.log(data);
+  });
+
+Here the problem is that we are not returning 'res.json()'. When we fetch API, in first '.this' we get a promise of response which is parsed into json and returned to the next '.this' where the data is read and printed. So we need to "return res.json()"
+
+corrected code - 
+fetch("https://api.example.com/data")
+  .then((res) => {
+    return res.json();
+  })
+  .then((data) => {
+    console.log(data);
+  });
+  
+—--------------------------------------------------------------------------
+const nums = [1, 2, 3, 4];
+const result = nums.map(No => {
+  if (n % 2 === 0) {
+    return n * 2;
+  }
+});
+console.log(result);
+
+Here, first there is variable name mismatch between 'No' and 'n'. And also map returns array of same length, so when the if condition fails we will get undefined because we are not returning anything for odd numbers.
+
+This can be fixed by using the same variable names throughout the program and adding an else statement for odd numbers.
+
+corrected code - 
+const nums = [1, 2, 3, 4];
+const result = nums.map(n => {
+  if (n % 2 === 0) {
+    return n * 2;
+  }
+  else {
+     return n 
+  }
+});
+console.log(result);
+
+—-----------------------------------------------------------------------
+const person = {
+  name: "Amar",
+  greet: () => {
+    console.log("Hello " + this.name);
+  },
+};
+person.greet();
+
+Here the problem is that arrow functions dont have their own 'this', they use the object from outside of their lexical scope, meaning 'this' is not pointing to the 'person' object.
+So we will get output as "Hello undefined".
+To fix this we can use normal functions instead of arrow functions.
+
+corrected code - 
+const person = {
+  name: "Amar",
+  greet (){
+    console.log("Hello " + this.name);
+  },
+};
+person.greet();
